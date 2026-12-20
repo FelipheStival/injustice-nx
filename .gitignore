@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# vão só no pacote da release
+setup/bin/
+setup/data/injustice.nro
+setup/data/shaders.patch
+
+# gerado pelo setup
+setup/sd/
