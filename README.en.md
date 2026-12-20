@@ -1,0 +1,338 @@
+<p align="center">
+  <img src="assets/banner.jpg" alt="Injustice: Gods Among Us" width="720">
+</p>
+
+<h1 align="center">Injustice: Gods Among Us — Nintendo Switch (deko3d) 🇧🇷</h1>
+
+<p align="center"><a href="README.md">Português</a> · <b>English</b></p>
+
+<p align="center">Unofficial port, made in Brazil, of <b>Injustice: Gods Among Us — Ultimate Edition (Xbox 360, Title ID <code>57520829</code>)</b>, running natively on Nintendo Switch through static recompilation with <b>ReXGlue</b> and <b>reNut's deko3d renderer</b> (<code>injustice.nro</code>), built with LTO and PGO.</p>
+
+> [!IMPORTANT]
+> **You need your own copy of the game.** The port ships no game files: the shaders are assembled on your computer from your copy. The release package includes `injustice.nro`, which contains the game's code recompiled for the Switch, and `shaders.patch`, with small pieces of shaders that are not in the game files.
+
+> [!NOTE]
+> **Not tested yet:** the `setup` on Windows. The `.exe` files were cross-compiled on macOS (zig), and the same scripts run on macOS with the equivalent tools.
+
+> [!WARNING]
+> ## 🐞 Known bugs in version 0.0.1
+> Tested so far on **Ryujinx (macOS)** and on a **Redmi (Android)**. These are the problems seen on the Redmi today:
+>
+> | | Bug | What it looks like |
+> |---|---|---|
+> | 🖼️ | **Wrong textures drawn over others on some maps** | Some surfaces of the scenery show another object's texture on top of the right one. |
+> | ⏱️ | **Unexpected stutters** | The game freezes for a moment for no clear reason, even in light scenes. |
+> | 🌈 | **Colourful shaders on screen while scenery is destroyed** | When the scenery is destroyed, coloured patches (magenta, green and others) show up for a moment. |
+>
+> Details and how to help: [Known issues](#known-issues).
+
+> [!NOTE]
+> The setup tool's messages are in Portuguese. This page explains each of them.
+
+---
+
+## Table of Contents
+
+1. [Required game version](#required-game-version)
+2. [What you need](#what-you-need)
+3. [How to install](#how-to-install)
+4. [Setup package and checksums](#setup-package-and-checksums)
+5. [How to launch](#how-to-launch)
+6. [Controls](#controls)
+7. [Settings](#settings)
+8. [Performance](#performance)
+9. [Known issues](#known-issues)
+10. [How it works](#how-it-works)
+11. [Version history](#version-history)
+12. [Credits](#credits)
+13. [Legal notice](#legal-notice)
+14. [License](#license)
+
+---
+
+## Required game version
+
+> [!IMPORTANT]
+> The port was made for **one specific executable**. Another version, region or platform has different addresses and **will not work**.
+
+| Item | Value |
+|---|---|
+| Game | *Injustice: Gods Among Us — Ultimate Edition* |
+| Platform | **Xbox 360**, disc version |
+| Title ID | `57520829` |
+| Original executable | `DCFGame-Retail.pe` (XDK `2.0.21250`) |
+| Title Update | **not needed** (the port uses the disc's executable) |
+
+**Not supported:** the PlayStation 3, Wii U, PC and mobile versions.
+
+### Check your `default.xex`
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `default.xex` | 31,936,512 bytes (30.46 MiB) | `d27ddc5eb709af606b5e046f70a314bda68cdabdd0b46cccf0bff930fc946090` |
+
+MD5: `7addca2fb32975a7ed0e946493d48356`
+
+```powershell
+# Windows (PowerShell)
+Get-FileHash .\default.xex -Algorithm SHA256
+```
+
+```bash
+# macOS
+shasum -a 256 default.xex
+# Linux
+sha256sum default.xex
+```
+
+If the result differs, your copy is not the one the port was made from.
+
+---
+
+## What you need
+
+- A Nintendo Switch with **Atmosphère** (custom firmware).
+- Your copy of *Injustice: Gods Among Us* for Xbox 360, **already extracted** to a folder. If you have an ISO image, extract it first (for example with `extract-xiso`).
+- A computer with **Windows 10 or 11 (64-bit)**, **Python 3**, about **12 GB free** (3 GB for the shaders and 8 GB for the game copy) and some time. The package ships the helper programs for Windows only.
+- Internet on the first run: the `setup` downloads Microsoft's shader compiler (31 MB).
+- An **exFAT** SD card with about **9 GB free**. FAT32 will not do: the game has files larger than 4 GB.
+
+The game folder needs at least this:
+
+```
+GameFolder/
+├── default.xex
+├── Asset/
+├── Config/
+├── Localization/
+├── Movies/
+└── Sounds/
+```
+
+---
+
+## How to install
+
+1. Download `injustice-nx-0.0.1.zip` from the [releases page](https://github.com/FelipheStival/injustice-nx/releases) and extract it to a folder. Do not use the "Source code" button: it has neither the programs nor `injustice.nro`.
+2. Open `setup.bat` (or run `python setup.py` in a terminal).
+3. Drag the game folder onto the window and press **Enter**.
+4. Wait for the 7 steps to finish:
+
+   | Step | What the window says (Portuguese) | Meaning |
+   |---|---|---|
+   | 1/7 | Lendo os shaders do jogo | Reading the game's shaders |
+   | 2/7 | Preparando os shaders | Preparing the shaders |
+   | 3/7 | Compilando os shaders | Compiling the shaders (the slowest step) |
+   | 4/7 | Convertendo para o Switch | Converting for the Switch |
+   | 5/7 | Empacotando | Packaging |
+   | 6/7 | Compilando o cache do console | Compiling the console's cache (avoids stutter) |
+   | 7/7 | Montando a pasta do cartão SD | Building the SD card folder |
+
+5. Copy the `sd/switch` folder to the **root of the SD card**.
+
+The `setup` reads the shaders from your files (11,653 in total), converts them for the Switch and builds this:
+
+```
+sdmc:/switch/injustice-nx/
+├── injustice.nro        <- the port
+├── injustice.toml       <- settings
+├── deko3d_glsl.bin      <- shaders, generated on your computer
+├── deko3d_shaders.bin   <- precompiled cache, generated on your computer
+└── game/                <- copy of your game files (~7.6 GB)
+    ├── default.xex
+    ├── Asset/
+    └── ...
+```
+
+After playing, the console creates in the same folder:
+
+- `user/` with your save data;
+- `logs/` with the logs, useful for bug reports;
+- newly compiled shaders, appended to `deko3d_shaders.bin`.
+
+> [!TIP]
+> When updating the port, merge the folders and replace the files. Do not delete the `user/` folder.
+
+### If something goes wrong
+
+The window shows which step failed, and the details are in `sd/setup.log`.
+
+| Message (Portuguese) | What to do |
+|---|---|
+| `não é a pasta do jogo` | Pick the folder that has `default.xex` and `Asset/`. |
+| `não consegui baixar` | Check your internet and run the `setup` again. |
+| `o pacote do setup está incompleto` | Extract the whole package again. |
+
+### Command-line options
+
+```powershell
+python setup.py --game D:\Injustice --out D:\output
+```
+
+| Option | What it does |
+|---|---|
+| `--game` | Extracted game folder (without it, the `setup` asks). |
+| `--out` | Where to build the SD card folder (default: `sd`, next to `setup.py`). |
+| `--no-copy` | Do not copy the game files; useful to update only the port. |
+| `--jobs` | How many parallel processes to use. |
+
+---
+
+## Setup package and checksums
+
+```
+setup/
+├── setup.bat       <- open this
+├── setup.py
+├── bin/windows/    <- programs that extract and convert the shaders
+├── data/           <- injustice.nro, injustice.toml and shader complements
+└── scripts/        <- conversion steps
+```
+
+The `setup` **does not build the port**: `injustice.nro` comes ready in `data/`. Your computer generates the shaders and the SD card folder.
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `data/injustice.nro` | 199,160,300 bytes | `de503b3081763be00c75cb311b11cb58198818aa3dcc66ee142bc9a665d2dd30` |
+| `data/injustice.toml` | 461 bytes | `0a37364264b015d0384f774472b898c34017aa7f761ca4a609a30660e2cf70ff` |
+| `bin/windows/XenosRecomp.exe` | 1,398,272 bytes | `70db961152b8f9f2949089e8bd4455f6fb78c3d939fa2c67a856ff8e010dc021` |
+| `bin/windows/ue3_shader_scan.exe` | 308,736 bytes | `b9be583579f12c678fdac4a5938df7b885a581b932806d7dff082e65544305d4` |
+| `bin/windows/spirv-cross.exe` | 3,359,744 bytes | `e2192e7c4d581d0d7284e6e94a0e4a3a7ed08497c838398ed7e1234ddb68a0f5` |
+| `bin/windows/zstd.exe` | 888,320 bytes | `945c0730da9469d4c62f026aecb761adb6be37553031a454567e5db745ccc491` |
+| `bin/windows/uam.exe` | 2,447,872 bytes | `a2d754dae2ef460c55b3becce0c78e7ee26b32d7598007a0f37c83e8a1bc4a05` |
+
+---
+
+## How to launch
+
+> [!IMPORTANT]
+> **Applet mode does not work** (opening the Homebrew Menu from the Album): the game loads about 900 MB at once when a story chapter starts and needs the full 4 GB of memory.
+
+1. On the Switch home menu, pick an installed game.
+2. Hold **R** while launching it, to enter the Homebrew Menu in **application mode**.
+3. Pick **Injustice**.
+
+> [!TIP]
+> For a first test, prefer **Battles** (a straight fight): it is the lightest on memory.
+
+---
+
+## Controls
+
+Buttons follow the **position** on an Xbox 360 controller, and the icons shown in the game are the Xbox ones.
+
+| Switch | Xbox 360 button |
+|---|---|
+| Left stick / D-pad | Left stick / D-pad |
+| `B` (bottom) | `A` |
+| `A` (right) | `B` |
+| `Y` (left) | `X` |
+| `X` (top) | `Y` |
+| `L` / `R` | `LB` / `RB` |
+| `ZL` / `ZR` | `LT` / `RT` |
+| `+` | `Start` |
+| `−` | `Back` |
+
+To make the buttons follow the **letter** (the Switch `A` acting as `A`), add this to `injustice.toml`:
+
+```toml
+input_xbox_layout = false
+```
+
+---
+
+## Settings
+
+`injustice.toml` comes already tuned. The keys that matter most:
+
+| Key | What it does |
+|---|---|
+| `input_xbox_layout` | `true` (default): buttons by position. `false`: by letter. |
+| `log_level` | How much the port writes to `logs/`. Defaults to `info`. |
+| `renut_memory_report` | Interval, in seconds, of the memory report in the log. Useful for crash reports. |
+
+---
+
+## Performance
+
+| Where | Result |
+|---|---|
+| Ryujinx (macOS) | **60 FPS** in the intro, menus, story and one fight (Batman vs Doomsday). |
+| Redmi (Android) | Under test. See the [unexpected stutters](#️-unexpected-stutters). |
+
+It has **not been tested on a real Switch yet**. The known risk is memory.
+
+---
+
+## Known issues
+
+> [!WARNING]
+> **0.0.1** is a first test version. The three problems below show up today on the Redmi (Android).
+
+### 🖼️ Wrong textures drawn over others on some maps
+
+On some maps, one texture shows up on top of another that should be visible. **Cause not investigated yet.** We still need to list which maps do it (note the map when reporting).
+
+### ⏱️ Unexpected stutters
+
+The game freezes for a moment with no clear pattern. **Cause not investigated yet.** The candidates are shader compilation during a fight, reading packages from disk and memory pressure. The `setup` already compiles 12,798 shader variants on your computer to reduce the first one.
+
+### 🌈 Colourful shaders on screen while scenery is destroyed
+
+When the scenery is destroyed, coloured patches show up on screen for a moment and go away. **Cause not investigated yet.** When reporting, say what was destroyed and attach a photo or video.
+
+> [!TIP]
+> **How to help:** if you hit one of these bugs, note the **map**, the **character** and the **moment**, and open an [issue](https://github.com/FelipheStival/injustice-nx/issues) with the `logs/` folder and the `rex_crash.log` file (if there is one). A photo or video of the screen helps a lot.
+
+### Other points
+
+- The `setup` already compiles part of the shaders on your computer. The rest are compiled by the console the first time they appear, with short stutters, and are saved to the SD card.
+- Memory: a story chapter loads about 900 MB at once.
+
+---
+
+## How it works
+
+1. ReXGlue's code generator converts the Xbox 360 PowerPC executable into C++.
+2. Optimisation passes rewrite that C++ (registers into locals, redundant writes removed).
+3. The reNut renderer's hooks replace the game's Direct3D calls with deko3d.
+4. The game's shaders (11,653, read from the `.xxx` packages, which use LZO1X compression) are translated to the Switch's format.
+5. devkitA64 compiles everything to ARM64, with LTO and PGO trained on the game itself.
+
+---
+
+## Version history
+
+| Version | What changed |
+|---|---|
+| **0.0.1** | First version: runs on Ryujinx (intro, menus, story and fight) and is under test on the Redmi. A 7-step `setup` that extracts and converts the shaders. See [`CHANGELOG.md`](CHANGELOG.md). |
+
+---
+
+## Credits
+
+This port only exists thanks to **reNut**. Thank you!
+
+- [**reNut**](https://github.com/masterspike52/reNut), by masterspike52 and team: the Direct3D renderer.
+- [**renut_nx_ultimate_base**](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base), by ChanseyIsTheBest: this port's base, with the deko3d renderer and the fixes collected from many ports.
+- [**ReXGlue SDK**](https://github.com/rexglue/rexglue-sdk), by Tom Clay, with parts of [**Xenia**](https://xenia.jp): the static recompilation.
+- [**XenosRecomp**](https://github.com/hedge-dev/XenosRecomp), by hedge-dev and contributors: the shader translation.
+- [**nfsmw-nx**](https://github.com/StevensND/nfsmw-nx), by StevensND: the Switch layer and the PGO method.
+- The **Chaves Kart** port ([chaves-kart-nx](https://github.com/FelipheStival/chaves-kart-nx)), which this port started from.
+- **plume**, **deko3d**, **uam**, **libnx** and **devkitPro**.
+
+The full list, with every port that contributed to the base, is in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+---
+
+## Legal notice
+
+Fan project, **free of charge**, not affiliated with or endorsed by Warner Bros. Interactive Entertainment, NetherRealm Studios, DC, Microsoft or Nintendo. All trademarks and characters belong to their owners. The image at the top is artwork from the original game.
+
+Running homebrew requires custom firmware, and a modified console can be banned if used online. Use at your own risk.
+
+---
+
+## License
+
+GPL-3.0 for the port's code ([`LICENSE`](LICENSE)). The SDK is BSD-3-Clause and XenosRecomp is MIT. reNut has no license file. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
