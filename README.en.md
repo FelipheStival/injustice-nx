@@ -16,7 +16,7 @@
 
 > [!WARNING]
 > ## 🐞 Known bugs in version 0.0.1
-> Tested so far on **Ryujinx (macOS)** and on a **Redmi (Android)**. These are the problems seen on the Redmi today:
+> Tested so far on **Ryujinx (macOS)** and on a **real Nintendo Switch**. These are the problems seen on the Switch today:
 >
 > | | Bug | What it looks like |
 > |---|---|---|
@@ -258,16 +258,16 @@ input_xbox_layout = false
 | Where | Result |
 |---|---|
 | Ryujinx (macOS) | **60 FPS** in the intro, menus, story and one fight (Batman vs Doomsday). |
-| Redmi (Android) | Under test. See the [unexpected stutters](#️-unexpected-stutters). |
+| Real Nintendo Switch | Under test. See the [unexpected stutters](#️-unexpected-stutters). |
 
-It has **not been tested on a real Switch yet**. The known risk is memory.
+The known risk on the Switch is memory.
 
 ---
 
 ## Known issues
 
 > [!WARNING]
-> **0.0.1** is a first test version. The three problems below show up today on the Redmi (Android).
+> **0.0.1** is a first test version. The three problems below show up today on a real Switch.
 
 ### 🖼️ Wrong textures drawn over others on some maps
 
@@ -305,7 +305,7 @@ When the scenery is destroyed, coloured patches show up on screen for a moment a
 
 | Version | What changed |
 |---|---|
-| **0.0.1** | First version: runs on Ryujinx (intro, menus, story and fight) and is under test on the Redmi. A 7-step `setup` that extracts and converts the shaders. See [`CHANGELOG.md`](CHANGELOG.md). |
+| **0.0.1** | First version: runs on Ryujinx (intro, menus, story and fight) and on a real Switch (with the bugs listed above). A 7-step `setup` that extracts and converts the shaders. See [`CHANGELOG.md`](CHANGELOG.md). |
 
 ---
 

@@ -16,7 +16,7 @@
 
 > [!WARNING]
 > ## 🐞 Bugs conhecidos na versão 0.0.1
-> Testado até agora no **Ryujinx (macOS)** e em um **Redmi (Android)**. Estes são os problemas que aparecem hoje no Redmi:
+> Testado até agora no **Ryujinx (macOS)** e em um **Nintendo Switch real**. Estes são os problemas que aparecem hoje no Switch:
 >
 > | | Bug | Como aparece |
 > |---|---|---|
@@ -261,16 +261,16 @@ O arquivo `injustice.toml` já vem ajustado. Os itens que mais interessam:
 | Onde | Resultado |
 |---|---|
 | Ryujinx (macOS) | **60 FPS** na abertura, nos menus, na história e em uma luta (Batman x Doomsday). |
-| Redmi (Android) | Em testes. Veja as [travadas inesperadas](#-travadas-inesperadas). |
+| Nintendo Switch real | Em testes. Veja as [travadas inesperadas](#️-travadas-inesperadas). |
 
-Ainda **não foi testado em um Switch real**. O risco conhecido é a memória.
+O risco conhecido no Switch é a memória.
 
 ---
 
 ## Problemas conhecidos
 
 > [!WARNING]
-> A versão **0.0.1** é uma primeira versão de testes. Os três problemas abaixo aparecem hoje no Redmi (Android).
+> A versão **0.0.1** é uma primeira versão de testes. Os três problemas abaixo aparecem hoje no Switch real.
 
 ### 🖼️ Sobreposição de texturas erradas em alguns mapas
 
@@ -308,7 +308,7 @@ Quando o cenário é destruído, manchas coloridas aparecem na tela por alguns i
 
 | Versão | O que mudou |
 |---|---|
-| **0.0.1** | Primeira versão: roda no Ryujinx (abertura, menus, história e luta) e está em testes no Redmi. `setup` com 7 etapas que extrai e converte os shaders. Veja o [`CHANGELOG.md`](CHANGELOG.md). |
+| **0.0.1** | Primeira versão: roda no Ryujinx (abertura, menus, história e luta) e em um Switch real (com os bugs listados acima). `setup` com 7 etapas que extrai e converte os shaders. Veja o [`CHANGELOG.md`](CHANGELOG.md). |
 
 ---
 

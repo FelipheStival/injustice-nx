@@ -2,7 +2,7 @@
 
 ## 0.0.1 — 2026-12-20
 
-First public version. Runs on Ryujinx (macOS); under test on a Redmi (Android). Not tested on a real Switch yet.
+First public version. Runs on Ryujinx (macOS) and on a real Nintendo Switch, with the known bugs below.
 
 ### How the port got here
 
