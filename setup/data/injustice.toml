@@ -1,0 +1,14 @@
+# Injustice: Gods Among Us para Nintendo Switch (teste, port com PGO + LTO)
+game_data_root = "/switch/injustice-nx/game"
+user_data_root = "/switch/injustice-nx/user"
+banjo_renderer = "renut"
+renut_gpu_backend = "deko3d"
+log_level = "info"
+renut_boot_marks = true
+log_flush_interval = 1
+chaves_d3d_trace = false
+log_file_writer = true
+renut_memory_report = 30.0
+renut_prefetch_selftest = false
+banjo_deko3d_async_variants = false
+banjo_renut_store_cards = false
