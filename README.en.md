@@ -15,14 +15,14 @@
 > **Tested on macOS, not on Windows:** the `setup` ran end to end on macOS (27 min, 7 steps, no errors) and produced a `deko3d_glsl.bin` identical to the one already tested on the Switch. The Windows `.exe` files were cross-compiled on macOS (zig) and **have not run on Windows yet**.
 
 > [!WARNING]
-> ## 🐞 Known bugs in version 0.0.1
+> ## 🐞 Known bugs in version 0.0.2
 > Tested so far on **Ryujinx (macOS)** and on a **real Nintendo Switch**. These are the problems seen on the Switch today:
 >
 > | | Bug | What it looks like |
 > |---|---|---|
 > | 🖼️ | **Wrong textures drawn over others on some maps** | Some surfaces of the scenery show another object's texture on top of the right one. |
-> | ⏱️ | **Unexpected stutters** | The game freezes for a moment for no clear reason, even in light scenes. |
-> | 🌈 | **Colourful shaders on screen while scenery is destroyed** | When the scenery is destroyed, coloured patches (magenta, green and others) show up for a moment. |
+> | ⏱️ | **Stutters in the first seconds of the game and at other moments** | The start (≈10 s) runs at ~28–40 fps with frames of 2 to 5 s. The menu and logo stutters were fixed in 0.0.2. |
+> | ⚫ | **Black characters and scenery pieces** | After the super move, chunks of debris show up fully black. On the victory screen the character can turn black and then vanish. |
 >
 > Details and how to help: [Known issues](#known-issues).
 
@@ -113,7 +113,7 @@ GameFolder/
 
 ## How to install
 
-1. Download `injustice-nx-0.0.1.zip` from the [releases page](https://github.com/FelipheStival/injustice-nx/releases) and extract it to a folder. Do not use the "Source code" button: it has neither the programs nor `injustice.nro`.
+1. Download `injustice-nx-0.0.2.zip` from the [releases page](https://github.com/FelipheStival/injustice-nx/releases) and extract it to a folder. Do not use the "Source code" button: it has neither the programs nor `injustice.nro`.
 2. Open `setup.bat` (or run `python setup.py` in a terminal).
 3. Drag the game folder onto the window and press **Enter**.
 4. Wait for the 7 steps to finish:
@@ -250,6 +250,9 @@ input_xbox_layout = false
 | `input_xbox_layout` | `true` (default): buttons by position. `false`: by letter. |
 | `log_level` | How much the port writes to `logs/`. Defaults to `info`. |
 | `renut_memory_report` | Interval, in seconds, of the memory report in the log. Useful for crash reports. |
+| `injustice_wmv_ffmpeg` | `1` (default): the movies (logos, menu background, cutscenes) are decoded by FFmpeg. `0`: the game's own decoder (slow; it freezes the menu ~12 s at every loop of the video). |
+| `skip_movies` | Comma-separated name parts (e.g. `"MainMenuMovie,OpeningLogos"`): those movies are not opened. Empty by default. |
+| `renut_record_after_swap` | `true` (default): the renderer reads a frame's draws only after the game has finished building it. Prevents the coloured polygons while scenery is destroyed. |
 
 ---
 
@@ -267,19 +270,21 @@ The known risk on the Switch is memory.
 ## Known issues
 
 > [!WARNING]
-> **0.0.1** is a first test version. The three problems below show up today on a real Switch.
+> **0.0.2** is still a test version. The problems below show up today on a real Switch.
 
 ### 🖼️ Wrong textures drawn over others on some maps
 
 On some maps, one texture shows up on top of another that should be visible. **Cause not investigated yet.** We still need to list which maps do it (note the map when reporting).
 
-### ⏱️ Unexpected stutters
+### ⏱️ Stutters in the first seconds of the game and at other moments
 
-The game freezes for a moment with no clear pattern. **Cause not investigated yet.** The candidates are shader compilation during a fight, reading packages from disk and memory pressure. The `setup` already compiles 12,798 shader variants on your computer to reduce the first one.
+**Fixed in 0.0.2:** the menu's animated background froze the game for ~12 s at every loop (37 s) and the logos stalled it for several seconds. The cause was the original video decoder, which runs as game code on the CPU. FFmpeg now decodes the movies: the menu holds 60 fps.
 
-### 🌈 Colourful shaders on screen while scenery is destroyed
+**Still happening:** the first ~10 s after the game opens run at ~28–40 fps with frames of 2 to 5 s. **Cause not investigated yet.** The cutscenes (`DC*.wmv`) take the same FFmpeg path but have **not been tested** on the Switch yet.
 
-When the scenery is destroyed, coloured patches show up on screen for a moment and go away. **Cause not investigated yet.** When reporting, say what was destroyed and attach a photo or video.
+### ⚫ Black characters and scenery pieces
+
+After the super move, large chunks of debris show up fully black. On the victory screen the character can turn black and then invisible. **Cause not investigated yet.** The logs show no texture-memory warning.
 
 > [!TIP]
 > **How to help:** if you hit one of these bugs, note the **map**, the **character** and the **moment**, and open an [issue](https://github.com/FelipheStival/injustice-nx/issues) with the `logs/` folder and the `rex_crash.log` file (if there is one). A photo or video of the screen helps a lot.
@@ -305,6 +310,7 @@ When the scenery is destroyed, coloured patches show up on screen for a moment a
 
 | Version | What changed |
 |---|---|
+| **0.0.2** | Fixed the **colourful shaders** while scenery is destroyed (the renderer waits for the game to finish the frame) and the **menu and logo stutters** (movies through FFmpeg). The game log is streamed over the network by `nxlink -s`. New bugs listed: black characters and debris. See [`CHANGELOG.md`](CHANGELOG.md). |
 | **0.0.1** | First version: runs on Ryujinx (intro, menus, story and fight) and on a real Switch (with the bugs listed above). A 7-step `setup` that extracts and converts the shaders. See [`CHANGELOG.md`](CHANGELOG.md). |
 
 ---

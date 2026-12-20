@@ -15,14 +15,14 @@
 > **Testado no macOS, não no Windows:** o `setup` rodou de ponta a ponta no macOS (27 min, 7 etapas, sem erros) e gerou um `deko3d_glsl.bin` idêntico ao já testado no Switch. Os `.exe` de Windows foram compilados no macOS (zig) e **ainda não rodaram num Windows**.
 
 > [!WARNING]
-> ## 🐞 Bugs conhecidos na versão 0.0.1
+> ## 🐞 Bugs conhecidos na versão 0.0.2
 > Testado até agora no **Ryujinx (macOS)** e em um **Nintendo Switch real**. Estes são os problemas que aparecem hoje no Switch:
 >
 > | | Bug | Como aparece |
 > |---|---|---|
 > | 🖼️ | **Sobreposição de texturas erradas em alguns mapas** | Algumas superfícies do cenário mostram a textura de outro objeto por cima da correta. |
-> | ⏱️ | **Travadas inesperadas** | O jogo trava por instantes sem um motivo claro, mesmo em cenas leves. |
-> | 🌈 | **Shaders coloridos na tela durante a destruição de cenários** | Quando o cenário é destruído, aparecem manchas coloridas (magenta, verde e outras) por alguns instantes. |
+> | ⏱️ | **Travadas nos primeiros segundos do jogo e em outros momentos** | O início (≈10 s) roda a ~28–40 fps, com quadros de 2 a 5 s. As travadas do menu e dos logos foram corrigidas na 0.0.2. |
+> | ⚫ | **Personagens e pedaços de cenário pretos** | Depois do golpe especial, blocos de entulho aparecem totalmente pretos. Na tela de vitória o personagem pode ficar preto e depois sumir. |
 >
 > Detalhes, o que já sabemos e como ajudar: [Problemas conhecidos](#problemas-conhecidos).
 
@@ -112,7 +112,7 @@ PastaDoJogo/
 
 ## Como instalar
 
-1. Baixe o `injustice-nx-0.0.1.zip` na [página de releases](https://github.com/FelipheStival/injustice-nx/releases) e extraia em uma pasta. Não use o botão "Source code": ele não traz os programas nem o `injustice.nro`.
+1. Baixe o `injustice-nx-0.0.2.zip` na [página de releases](https://github.com/FelipheStival/injustice-nx/releases) e extraia em uma pasta. Não use o botão "Source code": ele não traz os programas nem o `injustice.nro`.
 2. Abra o `setup.bat` (ou rode `python setup.py` no terminal).
 3. Arraste a pasta do jogo para a janela e aperte **Enter**.
 4. Espere as 7 etapas terminarem:
@@ -253,6 +253,9 @@ O arquivo `injustice.toml` já vem ajustado. Os itens que mais interessam:
 | `input_xbox_layout` | `true` (padrão): botões por posição. `false`: por letra. |
 | `log_level` | Quanto o port registra em `logs/`. Vem em `info`. |
 | `renut_memory_report` | Intervalo, em segundos, do relatório de memória no log. Útil para relatar travamentos. |
+| `injustice_wmv_ffmpeg` | `1` (padrão): os filmes (logos, fundo do menu, cutscenes) são decodificados pelo FFmpeg. `0`: decodificador original do jogo (lento; congela o menu por ~12 s a cada volta do vídeo). |
+| `skip_movies` | Lista de nomes separados por vírgula (ex.: `"MainMenuMovie,OpeningLogos"`): esses filmes não são abertos. Vazio por padrão. |
+| `renut_record_after_swap` | `true` (padrão): o renderizador só lê os desenhos de um quadro depois que o jogo termina de montá-lo. Evita os polígonos coloridos na destruição. |
 
 ---
 
@@ -270,19 +273,21 @@ O risco conhecido no Switch é a memória.
 ## Problemas conhecidos
 
 > [!WARNING]
-> A versão **0.0.1** é uma primeira versão de testes. Os três problemas abaixo aparecem hoje no Switch real.
+> A versão **0.0.2** ainda é de testes. Os problemas abaixo aparecem hoje no Switch real.
 
 ### 🖼️ Sobreposição de texturas erradas em alguns mapas
 
 Em alguns mapas, uma textura aparece por cima de outra que deveria estar à mostra. **Causa ainda não investigada.** Falta listar em quais mapas acontece (anote o mapa ao relatar).
 
-### ⏱️ Travadas inesperadas
+### ⏱️ Travadas nos primeiros segundos do jogo e em outros momentos
 
-O jogo trava por instantes sem um padrão claro. **Causa ainda não investigada.** Os candidatos são a compilação de shaders durante a luta, a leitura dos pacotes do disco e a pressão de memória. O `setup` já compila 12.798 variantes de shader no seu computador para reduzir a primeira.
+**Corrigido na 0.0.2:** o fundo animado do menu congelava o jogo por ~12 s a cada volta (37 s) e os logos travavam por vários segundos. A causa era o decodificador de vídeo original, que roda em código do jogo na CPU. Agora o FFmpeg decodifica os filmes: o menu fica em 60 fps.
 
-### 🌈 Shaders coloridos na tela durante a destruição de cenários
+**Ainda acontece:** os primeiros ~10 s depois de abrir o jogo rodam a ~28–40 fps, com quadros de 2 a 5 s. **Causa ainda não investigada.** As cutscenes (`DC*.wmv`) usam o mesmo caminho do FFmpeg, mas **ainda não foram testadas** no Switch.
 
-Quando o cenário é destruído, manchas coloridas aparecem na tela por alguns instantes e somem. **Causa ainda não investigada.** Ao relatar, diga o que foi destruído e anexe uma foto ou vídeo.
+### ⚫ Personagens e pedaços de cenário pretos
+
+Depois do golpe especial, grandes blocos de entulho aparecem totalmente pretos. Na tela de vitória o personagem pode ficar preto e depois invisível. **Causa ainda não investigada.** Não há aviso de falta de memória de textura nos logs.
 
 > [!TIP]
 > **Como ajudar:** se você encontrar um desses bugs, anote o **mapa**, o **personagem** e o **momento**, e abra uma [issue](https://github.com/FelipheStival/injustice-nx/issues) com a pasta `logs/` e o arquivo `rex_crash.log` (se existir). Uma foto ou vídeo da tela ajuda muito.
@@ -308,6 +313,7 @@ Quando o cenário é destruído, manchas coloridas aparecem na tela por alguns i
 
 | Versão | O que mudou |
 |---|---|
+| **0.0.2** | Corrigidos os **shaders coloridos** na destruição de cenários (o renderizador espera o jogo terminar o quadro) e as **travadas do menu e dos logos** (filmes pelo FFmpeg). Log do jogo enviado em rede pelo `nxlink -s`. Novos bugs listados: personagens e entulho pretos. Veja o [`CHANGELOG.md`](CHANGELOG.md). |
 | **0.0.1** | Primeira versão: roda no Ryujinx (abertura, menus, história e luta) e em um Switch real (com os bugs listados acima). `setup` com 7 etapas que extrai e converte os shaders. Veja o [`CHANGELOG.md`](CHANGELOG.md). |
 
 ---
