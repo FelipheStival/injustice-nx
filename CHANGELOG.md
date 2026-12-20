@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.0.2 — 2026-12-20
+
+Fixes the coloured shaders and the menu/logo stutters; the Switch NRO is rebuilt. Tested on a real Switch (logos and menu); the cutscenes were not.
+
+### Fixed
+
+- **Colourful / exploded shaders while scenery is destroyed.** The game fills its dynamic buffers (debris, particles, skinned vertices) *after* it queues the draw calls, up to the Swap, and the render thread was reading them half written. The render thread now takes a frame's draws only after the game queues the Swap (`renut_record_after_swap`, idea from mk9-nx), with a 500 ms watchdog (`renut_record_after_swap_watchdog_ms`). A first version let the watchdog fire ~80 times in 10 s; it is reset every time the thread makes progress. Result on the Switch: no coloured polygons.
+- **Menu and logo stutters.** The menu's background (`MainMenuMovie.wmv`, 37.6 s, VC-1) froze the game ~12 s at every loop and the logos (`OpeningLogos.wmv`) stalled it for seconds. The stack profile showed the game's own WMV9 decoder and colour conversion running flat out in guest code. The movies are now decoded by FFmpeg through the same hook as Katamari / Culdcept (`injustice_wmv_ffmpeg`): the five functions of the XMedia WMV9 wrapper (`sub_83027890` GetData, `sub_83027B50` flush, `sub_83027BA8` destroy, `sub_83027C58` decode, `sub_83027CB8` get output), found by their layout and distances. VC-1 advanced profile (WVC1) is registered in the SDK's FFmpeg, B pictures are reordered by carrying each packet's pts, and the end of a stream is drained. Measured on the Switch: logos 433 frames and menu 1,120 frames with 0 failures, the menu at 60 fps (worst frame 20–125 ms, against freezes of 11–12.6 s).
+
+### Changed / added
+
+- The game log is sent to the PC by `nxlink -s` with no setting (`log_network` empty means the nxlink host, port 28771; `off` disables), through a buffer and a thread of its own so the game never waits for the network.
+- `skip_movies` (comma list of name parts): those movies are not opened. `injustice_wmv_ffmpeg = 0` goes back to the game's decoder.
+- `[black]` log lines for textures uploaded with an all-zero level; `stacks_profile.flag` (an empty file in `/switch/injustice-nx/`) turns the stack profiler on.
+
+### Known bugs
+
+- Black debris after the super move; on the victory screen the character can turn black and then invisible. The cause is not known; no texture-memory warning is in the logs.
+- The first ~10 s after the game opens run at ~28–40 fps, with frames of 2–5 s.
+- The cutscenes (`DC*.wmv`, WMV3 with B pictures) take the new FFmpeg path but were not played on the Switch.
+- Wrong textures drawn over others on some maps (unchanged).
+
+### Notes
+
+- `std::thread::detach()` is not implemented on the Switch (`std::system_error: Function not implemented`): the first network-log version died at start because of it.
+- The decoder's status table accepts codes -9..7; Katamari's "no more output" code 9 falls to E_FAIL here and made the player abort (the game then waited forever). The code that works is 2.
+
 ## 0.0.1 — 2026-12-20
 
 First public version. Runs on Ryujinx (macOS) and on a real Nintendo Switch, with the known bugs below.
