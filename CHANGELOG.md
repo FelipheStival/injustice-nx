@@ -23,6 +23,10 @@ The port started on 2026-12-18 from the Chaves Kart port (same XDK 2.0.21250 and
 - `setup.py` / `setup.bat`: 7 steps that read the shaders from your game copy, translate them (XenosRecomp, DXC, SPIRV-Cross, uam) and build the SD card folder.
 - Windows helper programs built with zig: `ue3_shader_scan.exe` (LZO1X scanner), `XenosRecomp.exe`, `spirv-cross.exe`, `uam.exe`, `zstd.exe`.
 
+### Validation
+
+- `setup.py` ran end to end on macOS with the native equivalents of the Windows programs: 7 steps in 27 min, no errors; the `deko3d_glsl.bin` it produced is byte-identical to the one tested on the Switch. The Windows `.exe` files have not been run on Windows yet.
+
 ### Known bugs
 
 - Wrong textures drawn over others on some maps.

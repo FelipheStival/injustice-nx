@@ -12,7 +12,7 @@
 > **Você precisa da sua própria cópia do jogo.** O port não traz os arquivos do jogo: os shaders são montados no seu computador, a partir da sua cópia. O pacote da release inclui o `injustice.nro`, que contém o código do jogo recompilado para o Switch, e o `shaders.patch`, com pequenos trechos dos shaders que não estão nos arquivos do jogo.
 
 > [!NOTE]
-> **Ainda não testado:** o `setup` em um Windows. Os `.exe` foram compilados no macOS (zig), e os mesmos scripts rodam no macOS com as ferramentas equivalentes.
+> **Testado no macOS, não no Windows:** o `setup` rodou de ponta a ponta no macOS (27 min, 7 etapas, sem erros) e gerou um `deko3d_glsl.bin` idêntico ao já testado no Switch. Os `.exe` de Windows foram compilados no macOS (zig) e **ainda não rodaram num Windows**.
 
 > [!WARNING]
 > ## 🐞 Bugs conhecidos na versão 0.0.1
