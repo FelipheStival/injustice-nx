@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.3 — 2026-12-20
+
+Only the icon changes; the game code is the same as 0.0.2.
+
+### Changed
+
+- The `injustice.nro` icon (Switch home menu) is now the *Injustice: Gods Among Us* cover, replacing a leftover icon from another port.
+
 ## 0.0.2 — 2026-12-20
 
 Fixes the coloured shaders and the menu/logo stutters; the Switch NRO is rebuilt. Tested on a real Switch (logos and menu); the cutscenes were not.
