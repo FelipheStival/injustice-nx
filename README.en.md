@@ -39,14 +39,15 @@
 4. [Setup package and checksums](#setup-package-and-checksums)
 5. [How to launch](#how-to-launch)
 6. [Controls](#controls)
-7. [Settings](#settings)
-8. [Performance](#performance)
-9. [Known issues](#known-issues)
-10. [How it works](#how-it-works)
-11. [Version history](#version-history)
-12. [Credits](#credits)
-13. [Legal notice](#legal-notice)
-14. [License](#license)
+7. [In-game menu](#in-game-menu)
+8. [Settings](#settings)
+9. [Performance](#performance)
+10. [Known issues](#known-issues)
+11. [How it works](#how-it-works)
+12. [Version history](#version-history)
+13. [Credits](#credits)
+14. [Legal notice](#legal-notice)
+15. [License](#license)
 
 ---
 
@@ -238,6 +239,49 @@ To make the buttons follow the **letter** (the Switch `A` acting as `A`), add th
 ```toml
 input_xbox_layout = false
 ```
+
+---
+
+## In-game menu
+
+Press both sticks together (**L3 + R3**) to open the menu while playing. `+` closes it.
+
+| Control | What it does |
+|---|---|
+| Up / Down | Choose a row |
+| Left / Right | Change the value |
+| `L` / `R` | Switch tabs |
+| `+` | Close the menu |
+
+The rows that matter most (their names follow the console's language; the last two port fixes are only in Portuguese):
+
+| Row | What it is for |
+|---|---|
+| **Handheld / TV resolution** | Size of the 3D picture (handheld goes down to 640x360). Lower is faster; HUD and text stay sharp. |
+| **Dynamic handheld / TV resolution** | The resolution drops by itself while the GPU is busy. |
+| **Frame rate limit** | 30 to 60 fps, the game's own, or no limit. |
+| **Anti-aliasing** and **Upscaling** | Edge smoothing, and how a smaller picture is scaled to the screen. |
+| **Brightness** | Lightens or darkens the mid tones. |
+| **Profundidade tardia** (late depth) | Keep it **Ligada** (on): it stops water, signs and lights from drawing over the characters. |
+| **Mapa de movimento** (motion map) | Keep it **Desligado** (off): on, the screen turns black in super moves. |
+| **Menu buttons** | Changes the shortcut that opens the menu. |
+
+Changes are saved to `injustice.toml`; rows marked `*` apply after restarting the game. If your `injustice.toml` comes from an older version and lacks the line below, the shortcut is **A + B + X + Y + L + R**. To use L3 + R3, add:
+
+```toml
+input_menu_combo = "LSTICK+RSTICK"
+```
+
+### Frame capture (to report picture bugs)
+
+It is **off** by default. To turn it on, change in `injustice.toml`:
+
+```toml
+s4ep2_frame_capture = true
+s4ep2_capture_combo = true
+```
+
+After restarting the game, `L` + `R` together save the next frame to the `captures/` folder next to `injustice.nro`. The captured frame is slow and the files are large; set it back to `false` afterwards.
 
 ---
 

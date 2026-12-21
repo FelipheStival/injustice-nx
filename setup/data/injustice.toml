@@ -11,3 +11,7 @@ log_file_writer = true
 renut_memory_report = 30.0
 renut_prefetch_selftest = false
 banjo_renut_store_cards = false
+input_menu_combo = "LSTICK+RSTICK"
+# Captura de quadro com L + R, para relatar bugs de imagem: troque as duas para true
+s4ep2_frame_capture = false
+s4ep2_capture_combo = false

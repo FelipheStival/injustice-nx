@@ -36,14 +36,15 @@
 4. [Pacote do setup e verificação](#pacote-do-setup-e-verificação)
 5. [Como abrir no Switch](#como-abrir-no-switch)
 6. [Controles](#controles)
-7. [Configuração](#configuração)
-8. [Desempenho](#desempenho)
-9. [Problemas conhecidos](#problemas-conhecidos)
-10. [Como funciona](#como-funciona)
-11. [Histórico de versões](#histórico-de-versões)
-12. [Agradecimentos](#agradecimentos)
-13. [Aviso legal](#aviso-legal)
-14. [Licença](#licença)
+7. [Menu no jogo](#menu-no-jogo)
+8. [Configuração](#configuração)
+9. [Desempenho](#desempenho)
+10. [Problemas conhecidos](#problemas-conhecidos)
+11. [Como funciona](#como-funciona)
+12. [Histórico de versões](#histórico-de-versões)
+13. [Agradecimentos](#agradecimentos)
+14. [Aviso legal](#aviso-legal)
+15. [Licença](#licença)
 
 ---
 
@@ -241,6 +242,49 @@ Se preferir que os botões sigam a **letra** (o `A` do Switch agindo como `A`), 
 ```toml
 input_xbox_layout = false
 ```
+
+---
+
+## Menu no jogo
+
+Segure os dois analógicos apertados (**L3 + R3**) para abrir o menu durante o jogo. `+` fecha.
+
+| Controle | O que faz |
+|---|---|
+| Cima / Baixo | Escolhe a opção |
+| Esquerda / Direita | Muda o valor |
+| `L` / `R` | Troca de aba |
+| `+` | Fecha o menu |
+
+As opções que mais fazem diferença:
+
+| Opção | Para que serve |
+|---|---|
+| **Resolução portátil fixa** / **Resolução TV fixa** | Tamanho da imagem 3D (no portátil, a partir de 640x360). Menor é mais rápido; o HUD e o texto continuam nítidos. |
+| **Resolução portátil dinâmica** / **Resolução TV dinâmica** | A resolução baixa sozinha enquanto a GPU está ocupada. |
+| **Limite de quadros** | De 30 a 60 fps, o do jogo ou sem limite. |
+| **Anti-aliasing** e **Ampliação** | Suavização das bordas e como a imagem menor é ampliada para a tela. |
+| **Brilho** | Clareia ou escurece os tons médios. |
+| **Profundidade tardia** | Deixe **Ligada**: evita que água, letreiros e luzes apareçam por cima dos personagens. |
+| **Mapa de movimento** | Deixe **Desligado**: ligado, a tela fica preta nos especiais. |
+| **Botões do menu** | Troca o atalho que abre o menu. |
+
+As mudanças são gravadas no `injustice.toml`; as marcadas com `*` só valem depois de reiniciar o jogo. Se o seu `injustice.toml` é de uma versão anterior e não tem a linha abaixo, o atalho é **A + B + X + Y + L + R**. Para usar L3 + R3, acrescente:
+
+```toml
+input_menu_combo = "LSTICK+RSTICK"
+```
+
+### Captura de quadro (para relatar bugs de imagem)
+
+Vem **desligada**. Para ligar, troque no `injustice.toml`:
+
+```toml
+s4ep2_frame_capture = true
+s4ep2_capture_combo = true
+```
+
+Com o jogo reiniciado, `L` + `R` juntos gravam o próximo quadro na pasta `captures/`, ao lado do `injustice.nro`. O quadro capturado é lento e os arquivos são grandes; volte para `false` depois.
 
 ---
 

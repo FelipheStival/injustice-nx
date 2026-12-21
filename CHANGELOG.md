@@ -11,6 +11,8 @@
 ### Changed
 
 - **No motion blur**: it is the price of the super move fix. "Mapa de movimento" in the game menu turns the pass back on, with the black screen in super moves.
+- The release `injustice.toml` now sets `input_menu_combo = "LSTICK+RSTICK"`: the menu opens with L3 + R3, as announced in 0.0.4 (without the line it was A+B+X+Y+L+R). The READMEs describe the menu.
+- The frame capture (L + R) is listed as off in the release `injustice.toml`; it only works with `s4ep2_frame_capture` and `s4ep2_capture_combo` set to `true`.
 - `setup` compiles 1,085 more shader variants (13,883 in all), recorded on a real Switch: fewer stutters the first time an effect shows.
 
 ## 0.0.4 — 2026-12-21
