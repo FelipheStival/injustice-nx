@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.0.5 — 2026-12-21
+
+### Fixed
+
+- **Super moves turned the screen black, with flat yellow or green silhouettes** (the Batmobile). The super moves clear the scene colour and draw the motion vectors over it; in this port that erased the finished scene. The motion vector pass, its clear and its copy are now left out (`inj_no_velocity`, on by default; one row in the game menu), also when the pass has nothing to draw.
+- **White smoke that grew over parts of the screen** after explosions and hits. At the end of a frame the game stamps the smoke particles into the main depth, and nothing cleared it before the next frame's scene: the scene was not drawn in the smoke's shape, the old picture stayed there and the light effects added to it frame after frame. The main depth is now cleared before each frame's first draw (`inj_clear_depth_start`), and the scene colour is filled with black so anything left undrawn stays dark (`inj_hole_fill`).
+- **A depth clear let through too early** by draws that write only the stencil (light masks): only a draw that writes depth releases it now, and the stencil is cleared at once.
+
+### Changed
+
+- **No motion blur**: it is the price of the super move fix. "Mapa de movimento" in the game menu turns the pass back on, with the black screen in super moves.
+- `setup` compiles 1,085 more shader variants (13,883 in all), recorded on a real Switch: fewer stutters the first time an effect shows.
+
 ## 0.0.4 — 2026-12-21
 
 ### Fixed

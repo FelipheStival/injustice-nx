@@ -15,7 +15,7 @@
 > **Tested on macOS, not on Windows:** the `setup` ran end to end on macOS (27 min, 7 steps, no errors) and produced a `deko3d_glsl.bin` identical to the one already tested on the Switch. The Windows `.exe` files were cross-compiled on macOS (zig) and **have not run on Windows yet**.
 
 > [!WARNING]
-> ## 🐞 Known bugs in version 0.0.4
+> ## 🐞 Known bugs in version 0.0.5
 > Tested so far on **Ryujinx (macOS)** and on a **real Nintendo Switch**. These are the problems seen on the Switch today:
 >
 > | | Bug | What it looks like |
@@ -113,7 +113,7 @@ GameFolder/
 
 ## How to install
 
-1. Download `injustice-nx-0.0.4.zip` from the [releases page](https://github.com/FelipheStival/injustice-nx/releases) and extract it to a folder. Do not use the "Source code" button: it has neither the programs nor `injustice.nro`.
+1. Download `injustice-nx-0.0.5.zip` from the [releases page](https://github.com/FelipheStival/injustice-nx/releases) and extract it to a folder. Do not use the "Source code" button: it has neither the programs nor `injustice.nro`.
 2. Open `setup.bat` (or run `python setup.py` in a terminal).
 3. Drag the game folder onto the window and press **Enter**.
 4. Wait for the 7 steps to finish:
@@ -270,7 +270,12 @@ The known risk on the Switch is memory.
 ## Known issues
 
 > [!WARNING]
-> **0.0.4** is still a test version. The problems below show up today on a real Switch.
+> **0.0.5** is still a test version. The problems below show up today on a real Switch.
+
+### ✅ Fixed in 0.0.5
+
+- **Black screen in super moves**, with Batman's car in a flat colour. The port now leaves out the game's motion vector pass, which erased the scene. The price: **no motion blur**.
+- **White smoke** that covered parts of the screen after explosions and hits.
 
 ### 🖼️ Objects drawn in front of what should be in front of them
 
@@ -312,6 +317,7 @@ After the super move, large chunks of debris show up fully black. On the victory
 
 | Version | What changed |
 |---|---|
+| **0.0.5** | Fixed: **black screen in super moves** (at the price of motion blur) and **white smoke** after explosions and hits. `setup` compiles 1,085 more shader variants. See [`CHANGELOG.md`](CHANGELOG.md). |
 | **0.0.4** | Fixed: translucent effects (Atlantis water, Gotham radio sign and light) drew over the characters. New in-game menu (L3+R3) with lower handheld resolutions; the icon is now the Ultimate Edition cover. See [`CHANGELOG.md`](CHANGELOG.md). |
 | **0.0.3** | The `injustice.nro` icon in the Switch menu is now the *Injustice: Gods Among Us* cover. Nothing changed in the game. See [`CHANGELOG.md`](CHANGELOG.md). |
 | **0.0.2** | Fixed the **colourful shaders** while scenery is destroyed (the renderer waits for the game to finish the frame) and the **menu and logo stutters** (movies through FFmpeg). The game log is streamed over the network by `nxlink -s`. New bugs listed: black characters and debris. See [`CHANGELOG.md`](CHANGELOG.md). |

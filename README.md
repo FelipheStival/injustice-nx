@@ -15,7 +15,7 @@
 > **Testado no macOS, não no Windows:** o `setup` rodou de ponta a ponta no macOS (27 min, 7 etapas, sem erros) e gerou um `deko3d_glsl.bin` idêntico ao já testado no Switch. Os `.exe` de Windows foram compilados no macOS (zig) e **ainda não rodaram num Windows**.
 
 > [!WARNING]
-> ## 🐞 Bugs conhecidos na versão 0.0.4
+> ## 🐞 Bugs conhecidos na versão 0.0.5
 > Testado até agora no **Ryujinx (macOS)** e em um **Nintendo Switch real**. Estes são os problemas que aparecem hoje no Switch:
 >
 > | | Bug | Como aparece |
@@ -112,7 +112,7 @@ PastaDoJogo/
 
 ## Como instalar
 
-1. Baixe o `injustice-nx-0.0.4.zip` na [página de releases](https://github.com/FelipheStival/injustice-nx/releases) e extraia em uma pasta. Não use o botão "Source code": ele não traz os programas nem o `injustice.nro`.
+1. Baixe o `injustice-nx-0.0.5.zip` na [página de releases](https://github.com/FelipheStival/injustice-nx/releases) e extraia em uma pasta. Não use o botão "Source code": ele não traz os programas nem o `injustice.nro`.
 2. Abra o `setup.bat` (ou rode `python setup.py` no terminal).
 3. Arraste a pasta do jogo para a janela e aperte **Enter**.
 4. Espere as 7 etapas terminarem:
@@ -273,7 +273,12 @@ O risco conhecido no Switch é a memória.
 ## Problemas conhecidos
 
 > [!WARNING]
-> A versão **0.0.4** ainda é de testes. Os problemas abaixo aparecem hoje no Switch real.
+> A versão **0.0.5** ainda é de testes. Os problemas abaixo aparecem hoje no Switch real.
+
+### ✅ Corrigido na 0.0.5
+
+- **Tela preta no especial**, com o carro do Batman em uma cor chapada. O port agora pula o mapa de movimento do jogo, que apagava a cena. Em troca, **não há borrão de movimento**.
+- **Fumaça branca** que tomava partes da tela depois de explosões e golpes.
 
 ### 🖼️ Objetos na frente do que deveria estar na frente deles
 
@@ -315,6 +320,7 @@ Depois do golpe especial, grandes blocos de entulho aparecem totalmente pretos. 
 
 | Versão | O que mudou |
 |---|---|
+| **0.0.5** | Corrigidos: **tela preta no especial** (sem borrão de movimento em troca) e **fumaça branca** após explosões e golpes. O `setup` compila 1.085 variantes de shader a mais. Veja o [`CHANGELOG.md`](CHANGELOG.md). |
 | **0.0.4** | Corrigido: efeitos translúcidos (água da Atlântida, letreiro de rádio e luz de Gotham) apareciam por cima dos personagens. Novo menu no jogo (L3+R3) com resoluções mais baixas no portátil; ícone com a capa da Ultimate Edition. Veja o [`CHANGELOG.md`](CHANGELOG.md). |
 | **0.0.3** | O ícone do `injustice.nro` no menu do Switch agora é a capa de *Injustice: Gods Among Us*. Nada mudou no jogo. Veja o [`CHANGELOG.md`](CHANGELOG.md). |
 | **0.0.2** | Corrigidos os **shaders coloridos** na destruição de cenários (o renderizador espera o jogo terminar o quadro) e as **travadas do menu e dos logos** (filmes pelo FFmpeg). Log do jogo enviado em rede pelo `nxlink -s`. Novos bugs listados: personagens e entulho pretos. Veja o [`CHANGELOG.md`](CHANGELOG.md). |
