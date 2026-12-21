@@ -15,12 +15,12 @@
 > **Tested on macOS, not on Windows:** the `setup` ran end to end on macOS (27 min, 7 steps, no errors) and produced a `deko3d_glsl.bin` identical to the one already tested on the Switch. The Windows `.exe` files were cross-compiled on macOS (zig) and **have not run on Windows yet**.
 
 > [!WARNING]
-> ## 🐞 Known bugs in version 0.0.3
+> ## 🐞 Known bugs in version 0.0.4
 > Tested so far on **Ryujinx (macOS)** and on a **real Nintendo Switch**. These are the problems seen on the Switch today:
 >
 > | | Bug | What it looks like |
 > |---|---|---|
-> | 🖼️ | **Wrong textures drawn over others on some maps** | Some surfaces of the scenery show another object's texture on top of the right one. |
+> | 🖼️ | **Objects drawn in front of what should be in front of them, on some maps** | The water and the radio sign were fixed in 0.0.4, but some scenery objects still show in front of others (for example, the Arkham cell). |
 > | ⏱️ | **Stutters in the first seconds of the game and at other moments** | The start (≈10 s) runs at ~28–40 fps with frames of 2 to 5 s. The menu and logo stutters were fixed in 0.0.2. |
 > | ⚫ | **Black characters and scenery pieces** | After the super move, chunks of debris show up fully black. On the victory screen the character can turn black and then vanish. |
 >
@@ -113,7 +113,7 @@ GameFolder/
 
 ## How to install
 
-1. Download `injustice-nx-0.0.3.zip` from the [releases page](https://github.com/FelipheStival/injustice-nx/releases) and extract it to a folder. Do not use the "Source code" button: it has neither the programs nor `injustice.nro`.
+1. Download `injustice-nx-0.0.4.zip` from the [releases page](https://github.com/FelipheStival/injustice-nx/releases) and extract it to a folder. Do not use the "Source code" button: it has neither the programs nor `injustice.nro`.
 2. Open `setup.bat` (or run `python setup.py` in a terminal).
 3. Drag the game folder onto the window and press **Enter**.
 4. Wait for the 7 steps to finish:
@@ -270,11 +270,13 @@ The known risk on the Switch is memory.
 ## Known issues
 
 > [!WARNING]
-> **0.0.3** is still a test version. The problems below show up today on a real Switch.
+> **0.0.4** is still a test version. The problems below show up today on a real Switch.
 
-### 🖼️ Wrong textures drawn over others on some maps
+### 🖼️ Objects drawn in front of what should be in front of them
 
-On some maps, one texture shows up on top of another that should be visible. **Cause not investigated yet.** We still need to list which maps do it (note the map when reporting).
+**Fixed in 0.0.4:** the game clears the depth right after the opaque objects and only then draws the water, signs and lights. Those effects showed over the characters. The clear now waits for the next opaque draw (`inj_defer_depth_clear`, on by default and in the in-game menu).
+
+**Still happens** on some maps, with opaque objects (for example a steel structure in front of a column in the Arkham cell). **Cause not investigated yet.** Note the map when reporting.
 
 ### ⏱️ Stutters in the first seconds of the game and at other moments
 
@@ -310,6 +312,7 @@ After the super move, large chunks of debris show up fully black. On the victory
 
 | Version | What changed |
 |---|---|
+| **0.0.4** | Fixed: translucent effects (Atlantis water, Gotham radio sign and light) drew over the characters. New in-game menu (L3+R3) with lower handheld resolutions; the icon is now the Ultimate Edition cover. See [`CHANGELOG.md`](CHANGELOG.md). |
 | **0.0.3** | The `injustice.nro` icon in the Switch menu is now the *Injustice: Gods Among Us* cover. Nothing changed in the game. See [`CHANGELOG.md`](CHANGELOG.md). |
 | **0.0.2** | Fixed the **colourful shaders** while scenery is destroyed (the renderer waits for the game to finish the frame) and the **menu and logo stutters** (movies through FFmpeg). The game log is streamed over the network by `nxlink -s`. New bugs listed: black characters and debris. See [`CHANGELOG.md`](CHANGELOG.md). |
 | **0.0.1** | First version: runs on Ryujinx (intro, menus, story and fight) and on a real Switch (with the bugs listed above). A 7-step `setup` that extracts and converts the shaders. See [`CHANGELOG.md`](CHANGELOG.md). |

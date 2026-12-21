@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.0.4 — 2026-12-21
+
+### Fixed
+
+- **Translucent effects drawn over the characters** (the water in Atlantis; the radio sign and the light in Gotham). The game clears the main depth and stencil right after its opaque pass and only then draws the shadow maps and the translucent effects, which tested against an empty depth and passed everywhere. The clear of the whole-screen depth target is now held until the next draw that writes depth or stencil (`inj_defer_depth_clear`, on by default; one row in the game menu). Found with the frame capture: the colour after the opaque pass had the Joker clean, the colour after the translucent draws had the sign over him.
+
+### Added
+
+- **In-game menu** (L3 + R3, `input_menu_combo`) with the handheld resolution row now down to 640x360, and the other settings of the menu.
+- **Frame capture on L + R** (`s4ep2_frame_capture = true` and `s4ep2_capture_combo = true` in the toml): writes `captures/frame_NN_TTTs/` next to the NRO with every draw, targets, textures and the scan-out.
+- The NRO icon is the *Ultimate Edition* cover.
+
+### Tried and left out
+
+- Not the cause of the overlap (tested on the Switch): the depth bias, the rectangle depth clamp, Zcull, depth compression, the EDRAM depth restore and inherit, the depth hand-over, leaving the shadow pass out.
+- Skipping heavy shaders automatically and hiding effects did not help the speed and were removed.
+
+### Known bugs
+
+- Some opaque objects still draw in front of others on a few maps (a steel structure over a concrete column in the Arkham cell).
+- Fights run at 34–46 fps and are GPU bound; the cost changes with the area of the map.
+- Black debris after the super move; black character on the victory screen (unchanged).
+
 ## 0.0.3 — 2026-12-20
 
 Only the icon changes; the game code is the same as 0.0.2.

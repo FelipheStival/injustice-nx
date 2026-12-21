@@ -10,5 +10,4 @@ chaves_d3d_trace = false
 log_file_writer = true
 renut_memory_report = 30.0
 renut_prefetch_selftest = false
-banjo_deko3d_async_variants = false
 banjo_renut_store_cards = false

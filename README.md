@@ -15,12 +15,12 @@
 > **Testado no macOS, não no Windows:** o `setup` rodou de ponta a ponta no macOS (27 min, 7 etapas, sem erros) e gerou um `deko3d_glsl.bin` idêntico ao já testado no Switch. Os `.exe` de Windows foram compilados no macOS (zig) e **ainda não rodaram num Windows**.
 
 > [!WARNING]
-> ## 🐞 Bugs conhecidos na versão 0.0.3
+> ## 🐞 Bugs conhecidos na versão 0.0.4
 > Testado até agora no **Ryujinx (macOS)** e em um **Nintendo Switch real**. Estes são os problemas que aparecem hoje no Switch:
 >
 > | | Bug | Como aparece |
 > |---|---|---|
-> | 🖼️ | **Sobreposição de texturas erradas em alguns mapas** | Algumas superfícies do cenário mostram a textura de outro objeto por cima da correta. |
+> | 🖼️ | **Objetos na frente do que deveria estar na frente deles, em alguns mapas** | A água e o letreiro de rádio foram corrigidos na 0.0.4, mas ainda sobram objetos de cenário na frente de outros (por exemplo, a cela da Arkham). |
 > | ⏱️ | **Travadas nos primeiros segundos do jogo e em outros momentos** | O início (≈10 s) roda a ~28–40 fps, com quadros de 2 a 5 s. As travadas do menu e dos logos foram corrigidas na 0.0.2. |
 > | ⚫ | **Personagens e pedaços de cenário pretos** | Depois do golpe especial, blocos de entulho aparecem totalmente pretos. Na tela de vitória o personagem pode ficar preto e depois sumir. |
 >
@@ -112,7 +112,7 @@ PastaDoJogo/
 
 ## Como instalar
 
-1. Baixe o `injustice-nx-0.0.3.zip` na [página de releases](https://github.com/FelipheStival/injustice-nx/releases) e extraia em uma pasta. Não use o botão "Source code": ele não traz os programas nem o `injustice.nro`.
+1. Baixe o `injustice-nx-0.0.4.zip` na [página de releases](https://github.com/FelipheStival/injustice-nx/releases) e extraia em uma pasta. Não use o botão "Source code": ele não traz os programas nem o `injustice.nro`.
 2. Abra o `setup.bat` (ou rode `python setup.py` no terminal).
 3. Arraste a pasta do jogo para a janela e aperte **Enter**.
 4. Espere as 7 etapas terminarem:
@@ -273,11 +273,13 @@ O risco conhecido no Switch é a memória.
 ## Problemas conhecidos
 
 > [!WARNING]
-> A versão **0.0.3** ainda é de testes. Os problemas abaixo aparecem hoje no Switch real.
+> A versão **0.0.4** ainda é de testes. Os problemas abaixo aparecem hoje no Switch real.
 
-### 🖼️ Sobreposição de texturas erradas em alguns mapas
+### 🖼️ Objetos na frente do que deveria estar na frente deles
 
-Em alguns mapas, uma textura aparece por cima de outra que deveria estar à mostra. **Causa ainda não investigada.** Falta listar em quais mapas acontece (anote o mapa ao relatar).
+**Corrigido na 0.0.4:** o jogo limpa a profundidade logo depois dos objetos opacos e só então desenha a água, os letreiros e as luzes. Esses efeitos passavam por cima dos personagens. Agora a limpeza espera o próximo desenho opaco (`inj_defer_depth_clear`, ligado por padrão e no menu do jogo).
+
+**Ainda acontece** em alguns mapas, com objetos opacos (por exemplo, uma estrutura de aço na frente de uma coluna na cela da Arkham). **Causa ainda não investigada.** Anote o mapa ao relatar.
 
 ### ⏱️ Travadas nos primeiros segundos do jogo e em outros momentos
 
@@ -313,6 +315,7 @@ Depois do golpe especial, grandes blocos de entulho aparecem totalmente pretos. 
 
 | Versão | O que mudou |
 |---|---|
+| **0.0.4** | Corrigido: efeitos translúcidos (água da Atlântida, letreiro de rádio e luz de Gotham) apareciam por cima dos personagens. Novo menu no jogo (L3+R3) com resoluções mais baixas no portátil; ícone com a capa da Ultimate Edition. Veja o [`CHANGELOG.md`](CHANGELOG.md). |
 | **0.0.3** | O ícone do `injustice.nro` no menu do Switch agora é a capa de *Injustice: Gods Among Us*. Nada mudou no jogo. Veja o [`CHANGELOG.md`](CHANGELOG.md). |
 | **0.0.2** | Corrigidos os **shaders coloridos** na destruição de cenários (o renderizador espera o jogo terminar o quadro) e as **travadas do menu e dos logos** (filmes pelo FFmpeg). Log do jogo enviado em rede pelo `nxlink -s`. Novos bugs listados: personagens e entulho pretos. Veja o [`CHANGELOG.md`](CHANGELOG.md). |
 | **0.0.1** | Primeira versão: roda no Ryujinx (abertura, menus, história e luta) e em um Switch real (com os bugs listados acima). `setup` com 7 etapas que extrai e converte os shaders. Veja o [`CHANGELOG.md`](CHANGELOG.md). |
