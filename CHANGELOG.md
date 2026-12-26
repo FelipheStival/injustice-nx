@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.0.6 — 2026-12-26
+
+### Fixed
+
+- **Scenery drawn in front of the columns** (the statue and a steel truss in the Arkham cell). The game draws more depth-writing geometry after its depth clear, in the same frame; the held clear was released by those draws. It is now released only by a draw of a later frame (`inj_depth_clear_next_frame`, on by default).
+- **Cutscenes at twice their speed** (character intros). The game asks for 30 fps there through its presentation interval, which the port stored and never used.
+
+### Changed
+
+- "Profundidade tardia" left the in-game menu: turned off it only brought the drawing errors back. `inj_defer_depth_clear` is still read from the toml.
+- `setup` compiles 526 more shader variants (14,409 in all), found in the shader cache of a real Switch: fewer stutters the first time an effect shows.
+- New PGO training run for the NRO.
+
+Both fixes were checked on Ryujinx; this build has not run on a real Switch yet.
+
 ## 0.0.5 — 2026-12-21
 
 ### Fixed

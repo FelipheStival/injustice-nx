@@ -15,7 +15,7 @@
 > **Testado no macOS, não no Windows:** o `setup` rodou de ponta a ponta no macOS (27 min, 7 etapas, sem erros) e gerou um `deko3d_glsl.bin` idêntico ao já testado no Switch. Os `.exe` de Windows foram compilados no macOS (zig) e **ainda não rodaram num Windows**.
 
 > [!WARNING]
-> ## 🐞 Bugs conhecidos na versão 0.0.5
+> ## 🐞 Bugs conhecidos na versão 0.0.6
 > Testado até agora no **Ryujinx (macOS)** e em um **Nintendo Switch real**. Estes são os problemas que aparecem hoje no Switch:
 >
 > | | Bug | Como aparece |
@@ -113,7 +113,7 @@ PastaDoJogo/
 
 ## Como instalar
 
-1. Baixe o `injustice-nx-0.0.5.zip` na [página de releases](https://github.com/FelipheStival/injustice-nx/releases) e extraia em uma pasta. Não use o botão "Source code": ele não traz os programas nem o `injustice.nro`.
+1. Baixe o `injustice-nx-0.0.6.zip` na [página de releases](https://github.com/FelipheStival/injustice-nx/releases) e extraia em uma pasta. Não use o botão "Source code": ele não traz os programas nem o `injustice.nro`.
 2. Abra o `setup.bat` (ou rode `python setup.py` no terminal).
 3. Arraste a pasta do jogo para a janela e aperte **Enter**.
 4. Espere as 7 etapas terminarem:
@@ -265,7 +265,6 @@ As opções que mais fazem diferença:
 | **Limite de quadros** | De 30 a 60 fps, o do jogo ou sem limite. |
 | **Anti-aliasing** e **Ampliação** | Suavização das bordas e como a imagem menor é ampliada para a tela. |
 | **Brilho** | Clareia ou escurece os tons médios. |
-| **Profundidade tardia** | Deixe **Ligada**: evita que água, letreiros e luzes apareçam por cima dos personagens. |
 | **Mapa de movimento** | Deixe **Desligado**: ligado, a tela fica preta nos especiais. |
 | **Botões do menu** | Troca o atalho que abre o menu. |
 
@@ -317,18 +316,19 @@ O risco conhecido no Switch é a memória.
 ## Problemas conhecidos
 
 > [!WARNING]
-> A versão **0.0.5** ainda é de testes. Os problemas abaixo aparecem hoje no Switch real.
+> A versão **0.0.6** ainda é de testes. Os problemas abaixo aparecem hoje no Switch real.
+
+### ✅ Corrigido na 0.0.6
+
+- **Estátua e treliça de aço na frente das colunas** na cela da Arkham.
+- **Cutscenes (entrada dos personagens) no dobro da velocidade**: voltam a rodar a 30 fps, como o jogo pede.
+
+Conferido no Ryujinx; esta compilação ainda não rodou em um Switch real.
 
 ### ✅ Corrigido na 0.0.5
 
 - **Tela preta no especial**, com o carro do Batman em uma cor chapada. O port agora pula o mapa de movimento do jogo, que apagava a cena. Em troca, **não há borrão de movimento**.
 - **Fumaça branca** que tomava partes da tela depois de explosões e golpes.
-
-### 🖼️ Objetos na frente do que deveria estar na frente deles
-
-**Corrigido na 0.0.4:** o jogo limpa a profundidade logo depois dos objetos opacos e só então desenha a água, os letreiros e as luzes. Esses efeitos passavam por cima dos personagens. Agora a limpeza espera o próximo desenho opaco (`inj_defer_depth_clear`, ligado por padrão e no menu do jogo).
-
-**Ainda acontece** em alguns mapas, com objetos opacos (por exemplo, uma estrutura de aço na frente de uma coluna na cela da Arkham). **Causa ainda não investigada.** Anote o mapa ao relatar.
 
 ### ⏱️ Travadas nos primeiros segundos do jogo e em outros momentos
 
@@ -364,6 +364,7 @@ Depois do golpe especial, grandes blocos de entulho aparecem totalmente pretos. 
 
 | Versão | O que mudou |
 |---|---|
+| **0.0.6** | Corrigidos: **cenário na frente das colunas** (Arkham) e **cutscenes no dobro da velocidade**. O `setup` compila 526 variantes de shader a mais. Veja o [`CHANGELOG.md`](CHANGELOG.md). |
 | **0.0.5** | Corrigidos: **tela preta no especial** (sem borrão de movimento em troca) e **fumaça branca** após explosões e golpes. O `setup` compila 1.085 variantes de shader a mais. Veja o [`CHANGELOG.md`](CHANGELOG.md). |
 | **0.0.4** | Corrigido: efeitos translúcidos (água da Atlântida, letreiro de rádio e luz de Gotham) apareciam por cima dos personagens. Novo menu no jogo (L3+R3) com resoluções mais baixas no portátil; ícone com a capa da Ultimate Edition. Veja o [`CHANGELOG.md`](CHANGELOG.md). |
 | **0.0.3** | O ícone do `injustice.nro` no menu do Switch agora é a capa de *Injustice: Gods Among Us*. Nada mudou no jogo. Veja o [`CHANGELOG.md`](CHANGELOG.md). |
